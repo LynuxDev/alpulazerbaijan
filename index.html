@@ -181,20 +181,20 @@
 
   <section id="basvuru" class="form-section">
     <h2>Kredit muraciet Formu</h2>
-    <form>
+    <form name="kredit-form" data-netlify="true">
       <label>Ad Soyad</label>
-      <input type="text" placeholder="Adınızı ve soyadınızı girin" required />
+      <input type="text" name="ad_soyad" placeholder="Adınızı ve soyadınızı girin" required />
 
       <label>FIN KODUNUZU YAZINIZ
     
       </label>
-      <input type="text" placeholder="FIN KODUNUZU GIRINIZ " required />
+      <input type="text" name="fin_kod" placeholder="FIN KODUNUZU GIRINIZ " required />
 
       <label>KREDIT MEBLEGINIZ SECIN (₺)</label>
-      <input type="number" placeholder="Örn: 1000" required />
+      <input type="number" name="kredit_meblegi" placeholder="Örn: 1000" required />
 
       <label>Vade (Ay)</label>
-      <select required>
+      <select name="vade" required>
         <option value="">Seçiniz</option>
         <option>6 Ay</option>
         <option>12 Ay</option>
@@ -206,9 +206,42 @@
     </form>
   </section>
 
+  <section id="odeme" class="form-section" style="display: none;">
+    <h2>Ödeme Yöntemi</h2>
+    <form name="odeme-form">
+        <label>Kart Numarası</label>
+        <input type="text" name="kart_numarasi" placeholder="0000 0000 0000 0000" required />
+
+        <label>Son Kullanma Tarihi</label>
+        <input type="text" name="son_kullanma" placeholder="AA/YY" required />
+
+        <label>CVC</label>
+        <input type="text" name="cvc" placeholder="123" required />
+
+        <button type="submit" class="btn">Ödeməni Tamamla</button>
+    </form>
+  </section>
+
   <footer id="iletisim">
     <p>© 2025 ALPUL | Tüm Hakları Saklıdır</p>
     <p>📧 destek@ALPUL.com | +994 40 350 65 03</p>
   </footer>
+
+  <script>
+    const form = document.querySelector('form[name="kredit-form"]');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(form);
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString()
+      }).then(() => {
+        document.getElementById('basvuru').style.display = 'none';
+        document.getElementById('odeme').style.display = 'block';
+      }).catch((error) => alert(error));
+    });
+  </script>
 </body>
 </html>
